@@ -22,3 +22,13 @@ We've made this repo pip-installable we highly recommend you install and never u
   - Read more about this [here](https://goodresearch.dev/setup#create-a-pip-installable-package-recommended).
 
 Congratulations! You're ready to start contributing to our project.
+
+
+## Pull Requests
+Please run pre-commit and resolve any errors before making a PR.
+### Run pre-commit
+`pre-commit run --all-files`
+
+### Testing
+`pytest -v`
+
