@@ -51,6 +51,12 @@ pip install -e .
 - Example: `sbatch your_job.sh`
 - Source: [How to submit a job](https://watgpu.cs.uwaterloo.ca/slurm.html)
 
+## Job submission workflow:
+- All of our scripts are located at `~/nocturnal-hypo-gly-prob-forecast/scripts/watgpu`
+- Submit a sh script to the server
+- In the sh script, you can call Python script
+- Once submitted and done, in the same dir, you should see 2 extra files, one containing the output from the terminal during the run and the other containing any error. 
+
 ### Environment Management
 - Keep your virtual environment activated while working on the project
 - To deactivate the virtual environment when done: `deactivate`
