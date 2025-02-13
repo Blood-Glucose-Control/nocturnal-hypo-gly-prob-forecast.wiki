@@ -12,7 +12,7 @@ This ensures that everyone is working with the same tools and that the code you 
   - **NOTE:** If you're using a different .venv name, please ensure it's added to the .gitignore file and not pushed to our repo.
 4. Activate the venv: `source .noctprob-venv/bin/activate`
   - Your terminal should now show the venv being active: 
-    - `(.noctprob-venv) (3.9.4) cjrisi@scslt520:~/Projects/diabetes/nocturnal-hypo-gly-prob-forecast$ ` 
+    - `(.noctprob-venv) cjrisi@scslt520:~/Projects/diabetes/nocturnal-hypo-gly-prob-forecast$ ` 
 5. Now update your venv with the required packages for our project `pip install -r requirements.txt`
   It's good to run this command after you pull from the remote repo and there were changes because we may have added new packages; it takes the longest to run the first time, but it's usually quick.
 ### pip-install package
