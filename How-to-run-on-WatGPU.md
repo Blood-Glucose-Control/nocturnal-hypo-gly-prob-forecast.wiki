@@ -51,48 +51,60 @@ pip install -e .
 - Example: `sbatch your_job.sh`
 - Source: [How to submit a job](https://watgpu.cs.uwaterloo.ca/slurm.html)
 
-## Job submission workflow:
+### Job submission workflow:
 - All of our scripts are located at `~/nocturnal-hypo-gly-prob-forecast/scripts/watgpu`
 - Submit a sh script to the server
 - In the sh script, you can call Python script
 - Once submitted and done, in the same dir, you should see 2 extra files, one containing the output from the terminal during the run and the other containing any error. 
 
 ## Script
-- Nav to `scripts/watgpu`
-- Example of what job.sh could look like
+- Nav to `scripts/watgpu` to checkout the examples
+
+### SLURM Quick Reference Guide
+
+Source: [https://watgpu.cs.uwaterloo.ca/slurm.html#slurm](https://watgpu.cs.uwaterloo.ca/slurm.html#slurm)
+
+## Basic Resource Monitoring
+
+### CPU Status
 ```bash
-#!/bin/bash
+sinfo -o "%C"
+```
+Output shows: CPUS(A/I/O/T)
+- A: Allocated (in use)
+- I: Idle (available)
+- O: Other (down/maintenance)
+- T: Total CPUs
 
-# To be submitted to the SLURM queue with the command:
-# sbatch batch-submit.sh
+### GPU Status
+```bash
+sinfo -o "%n %G"
+```
+Shows available GPUs per node
 
-# Set resource requirements: Queues are limited to seven day allocations
-# Time format: HH:MM:SS
-#SBATCH --time=00:00:20          # How long to run
-#SBATCH --mem=3GB                # How many memory
-#SBATCH --cpus-per-task=4        # How many task
-##SBATCH --gres=gpu:1            # How many GPU (NOTE: ## means commented out, #SBATCH is a keyword not comment)
+### Memory Status
+```bash
+sinfo -o "%n %m"
+```
+Shows memory (MB) per node
 
-# Set output file destinations (optional)
-# By default, output will appear in a file in the submission directory:
-# slurm-$job_number.out
-# This can be changed:
-#SBATCH -o JOB%j.out # File to which STDOUT will be written
-#SBATCH -e JOB%j-err.out # File to which STDERR will be written
+## Job Management
 
-# email notifications: Get email when your job starts, stops, fails, completes...
-# Set email address
-#SBATCH --mail-user=PUT_YOUR_EMAIL_HERE              # Who to notify
-# Set types of notifications (from the options: BEGIN, END, FAIL, REQUEUE, ALL):
-#SBATCH --mail-type=ALL
+### View Jobs
+```bash
+# Check your jobs
+squeue -u $USER
 
-# Load up your conda environment
-# Set up environment on watgpu.cs or in interactive session (use `source` keyword instead of `conda`)
-source $HOME/nocturnal-hypo-gly-prob-forecast/.noctprob-venv/bin/activate
-
-# Task to run
-python $HOME/nocturnal-hypo-gly-prob-forecast/src/tuning/run_benchmark.py
-
-# ENTER `sbatch jobs.sh` in your terminal to run the script
+# Check all jobs with details
+squeue -o "%.18i %.9P %.8j %.8u %.2t %.10M %.6D %C"
+# Shows: JobID, Partition, JobName, User, State, Time, Nodes, CPUs
 ```
 
+### Control Jobs
+```bash
+# Cancel a specific job
+scancel <jobid>
+
+# Cancel all your jobs
+scancel -u $USER
+```
