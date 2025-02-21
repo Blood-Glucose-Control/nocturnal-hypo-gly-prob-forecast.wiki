@@ -96,8 +96,8 @@ Shows memory (MB) per node
 squeue -u $USER
 
 # Check all jobs with details
-squeue -o "%.18i %.9P %.8j %.8u %.2t %.10M %.6D %C"
-# Shows: JobID, Partition, JobName, User, State, Time, Nodes, CPUs
+squeue -o "%.18i %.9P %.15j %.8u %.2t %.10M %.6D %C %.6m" | grep $USER
+# Shows: JobID, Partition, JobName, User, State, Time, Nodes, CPUs, Mem
 ```
 
 ### Control Jobs
