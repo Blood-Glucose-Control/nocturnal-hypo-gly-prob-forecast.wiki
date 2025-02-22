@@ -13,6 +13,7 @@ Maybe use some pre-trained models (Foundation Forecasting Model) and do fine-tun
 
 benchmark: [https://github.com/Nixtla/nixtla/tree/main/experiments/foundation-time-series-arena](https://github.com/Nixtla/nixtla/tree/main/experiments/foundation-time-series-arena)
 
+The best model is highlighted in bold and the second best is underlined for ease of reference.
 ![image](https://github.com/user-attachments/assets/585fc869-2c0f-4670-978a-5e345f4ef993)
 
 1. [HFTransformersForecaster](https://www.sktime.net/en/stable/api_reference/auto_generated/sktime.forecasting.hf_transformers_forecaster.HFTransformersForecaster.html)
