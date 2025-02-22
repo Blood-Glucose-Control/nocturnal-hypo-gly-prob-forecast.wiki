@@ -2,11 +2,14 @@
 |------------------|-------|---------|-------|
 | ARIMA            | Done  | Done    | NA    |
 | Exponential      | Done  | Done    | Performance ain't great    |
-| EGARCH           | Training with 2 dist param batches (norm and ged)     | Done    | NA    |
-| GARCH            | Training with 2 dist param batches (norm and ged)     | Done    | There is one extra run for 15mins GARCH (jobId 6600)|
-| HARCH            | Training with 2 dist param batches (norm and ged)    | Done    | NA    |
-| ARDL (Structural)| Keep ran out of mem, trying 10 cores with 40GB of mem...     | Done    | 15mins result is not good (only one patient)     |
+| EGARCH           | Done    | Done    | NA    |
+| GARCH            | Done   | Done    | There is one extra run for 15mins GARCH (jobId 6600)|
+| HARCH            | Done    | Done    | NA    |
+| ARDL (Structural)| Take forever and ran out of mem all the time    | Done    | 15mins result is not good (only one patient)     |
+* 05_arch is trained in 6 batches (vol (3 params) * mean (2 params)) and the results are concat together.
+* 15_arch has 2 results. One has all the vol (3 of them) and an extra one with only GARCH and larger lags.
 
+ 
 ## Deep Learning Models
 GridSearching a deep learning model probably doesn't really make sense:
 Maybe use some pre-trained models (Foundation Forecasting Model) and do fine-tuning?
