@@ -10,7 +10,7 @@ This is just creates a local version of this repository so you can start making 
 This ensures that everyone is working with the same tools and that the code you write will run on everyone else's machine, including our model training servers. 
 3. Create a virtual environment with python 3.12 in your terminal in the projects root directory `python3.12 -m venv .noctprob-venv`
   - **NOTE:** If you're using a different .venv name, please ensure it's added to the .gitignore file and not pushed to our repo.
-4. Activate the venv: `source .noctprob-venv/bin/activate`
+4. Activate the venv: `source .noctprob-venv/bin/activate` or `.noctprob-venv\Scripts\Activate.ps1` on Windows
   - Your terminal should now show the venv being active: 
     - `(.noctprob-venv) cjrisi@scslt520:~/Projects/diabetes/nocturnal-hypo-gly-prob-forecast$ ` 
 5. Now update your venv with the required packages for our project `pip install -r requirements.txt`
