@@ -64,7 +64,7 @@ cd ~/nocturnal-hypo-gly-prob-forecast/scripts/watgpu/
 
 Key files:
 1. `job.sh`: Configure resources for a "model run" (a single YAML configuration)
-2. `batch.sh`: Submit multiple model runs in a single job
+2. `batch.sh`: Submit multiple model runs in a single job. Each yaml files will be submitted with the resource as one job.
 3. `run_model.py`: Entry point for the benchmark (configuration settings)
 
 ### Run Checklist
@@ -82,6 +82,7 @@ Key files:
 2. **Configure YAML files in `batch.sh`**
    - Add all YAML configuration files you want to run
    - All YAML files should be located in `src/runing/configs/`
+   - Each yaml uses the resource you specified in `job.sh` so if it is 5 cores and 3 files, then you would have 15 cores acquired. So.. Be cautious! 
    - Example:
      ```bash
      yaml_files=(
