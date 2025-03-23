@@ -91,7 +91,7 @@ to determine if there is any performance degradation compared to baseline."
 #### 2. Submit the Job
 ```bash
 cd ~/nocturnal-hypo-gly-prob-forecast/scripts/watgpu/
-bash batch.sh
+bash job.sh
 ```
 You'll receive a job ID after submission (e.g., `Submitted batch job 12345`)
 
